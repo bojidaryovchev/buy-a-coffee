@@ -22,6 +22,8 @@ export const LEGAL_REVISIONS: Readonly<
   // recipient, the owner's commercial terms, the art. 57 exclusion and the
   // withdrawal form.
   privacy: { revisedAt: "2026-10-19", fingerprint: "9ab04c57311b54e1" },
-  terms: { revisedAt: "2026-10-19", fingerprint: "253e1d4f558e0446" },
+  // Terms again on 16 December 2026: free delivery from 79,00 € instead of
+  // 49,00 €, at the owner's request.
+  terms: { revisedAt: "2026-12-16", fingerprint: "ef2b8edd7eea46a8" },
   cookies: { revisedAt: "2026-10-19", fingerprint: "ea0ac0fbbe69e84e" },
 };

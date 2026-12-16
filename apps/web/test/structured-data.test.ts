@@ -153,7 +153,7 @@ describe("a product", () => {
     const at = (amount: string) =>
       productJsonLd(product({ price: { amount, currency: "EUR", formatted: amount } }), "bg");
 
-    const above = at("60.00");
+    const above = at("85.00");
     expect(above.offers).toHaveProperty("shippingDetails");
     expect(above.offers).toHaveProperty("hasMerchantReturnPolicy");
     expect(checkStructuredData(page(above))).toEqual([]);
@@ -205,16 +205,17 @@ describe("a product", () => {
     });
 
     it("prices shipping from the reduced price, and passes the offline check", () => {
-      // 52,00 € is above the free-delivery threshold; the promotion's 46,80 € is not.
-      const regular = productJsonLd(
-        product({ price: { amount: "52.00", currency: "EUR", formatted: "52,00 €" } }),
-        "bg",
-      );
+      // 85,00 € is above the free-delivery threshold; the promotion's 76,50 € is not.
+      const regularPrice = { amount: "85.00", currency: "EUR", formatted: "85,00 €" };
+      const regular = productJsonLd(product({ price: regularPrice }), "bg");
       const reduced = productJsonLd(
-        product({ price: { amount: "46.80", currency: "EUR", formatted: "46,80 €" }, promotion }),
+        product({
+          price: { amount: "76.50", currency: "EUR", formatted: "76,50 €" },
+          promotion: { ...promotion, regularPrice },
+        }),
         "bg",
       );
-      expect(siteConfig.commerce.freeDeliveryThreshold).toBe("49.00");
+      expect(siteConfig.commerce.freeDeliveryThreshold).toBe("79.00");
       expect(regular.offers).toHaveProperty("shippingDetails");
       expect(reduced.offers).not.toHaveProperty("shippingDetails");
       expect(checkStructuredData(page(reduced))).toEqual([]);

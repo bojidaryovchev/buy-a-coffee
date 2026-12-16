@@ -279,13 +279,14 @@ export const siteConfig: SiteConfig = {
     // A human sets this, in a commit, once the shop owner has confirmed every
     // value in this block; while it is false `pnpm check:launch` fails.
     confirmedByOwner: true,
-    // The owner's answers, 19 October 2026: free from exactly 49.00; below it
+    // The owner's answers, 19 October 2026: free from exactly 49.00 (raised to
+    // 79.00 at the owner's request, 15 December 2026); below it
     // the customer pays the courier's own rate on delivery; dispatch within one
     // business day; Econt, Speedy and
     // BOX NOW; cash on delivery only; returns of unopened packs within the
     // statutory 14 days at the customer's cost (opened packs are excluded
     // under Art. 57, item 5 of the Consumer Protection Act); weekdays 09-18.
-    freeDeliveryThreshold: "49.00",
+    freeDeliveryThreshold: "79.00",
     deliveryFee: COURIER_RATE,
     deliveryTime: { dispatch: { min: 1, max: 1 }, transit: { min: 1, max: 2 } },
     couriers: ["Еконт", "Спиди", "BOX NOW"],

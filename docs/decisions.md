@@ -860,6 +860,13 @@ but not a number, so the structured data declares free shipping above the
 threshold and nothing below it; dispatch within one business day and 1–2 in
 transit; cash on delivery only; weekdays 09:00–18:00.
 
+**Free delivery from 79,00 € since 16 December 2026.** The owner asked on 15
+December to raise the threshold from 49 € to 79 €; KafeZona, which fulfils the
+orders, had by then moved its own banner to „над 79€ до офис на Спиди“. Only
+the amount changed: an order of exactly 79,00 € still qualifies, and the offer
+still covers every courier the site names. Whether it should be limited to a
+Speedy office, as the source's is, is the owner's to say.
+
 **Returns: the statutory 14 days for unopened packs, at the customer's cost.** The
 owner asked for no returns. A consumer's right of withdrawal from a distance sale
 cannot be excluded (Consumer Protection Act, art. 50), so the terms use the

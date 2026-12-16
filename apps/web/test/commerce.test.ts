@@ -59,7 +59,8 @@ describe("the configured terms as shipped", () => {
   it("is what the owner confirmed on 19 October 2026, every term set", () => {
     const commerce = siteConfig.commerce;
     expect(commerce.confirmedByOwner).toBe(true);
-    expect(freeDeliveryThreshold(commerce)?.amount).toBe("49.00");
+    // Raised from 49.00 at the owner's request, 15 December 2026.
+    expect(freeDeliveryThreshold(commerce)?.amount).toBe("79.00");
     // Below the threshold the customer pays the courier's own tariff: a term,
     // but not an amount.
     expect(commerce.deliveryFee).toBe(COURIER_RATE);
@@ -356,7 +357,7 @@ describe("sentences", () => {
   it("states the shipped terms in exactly those sentences", () => {
     const shipped = deliveryCostSentences(siteConfig.commerce);
     expect(shipped).toHaveLength(2);
-    expect(shipped[0]).toMatch(/^Доставката е безплатна за поръчки от 49,00\s€ нагоре\.$/);
+    expect(shipped[0]).toMatch(/^Доставката е безплатна за поръчки от 79,00\s€ нагоре\.$/);
     expect(shipped[1]).toBe(
       "За поръчки под тази сума доставката е по тарифата на куриера и се плаща при получаване.",
     );
@@ -367,7 +368,7 @@ describe("sentences", () => {
     // The shipped config has a threshold and the courier's rate: no amount
     // other than the threshold may appear.
     const text = deliveryCostSentences(siteConfig.commerce).join(" ");
-    expect(text.match(/\d+,\d{2}/g)).toEqual(["49,00"]);
+    expect(text.match(/\d+,\d{2}/g)).toEqual(["79,00"]);
   });
 
   it("names couriers only when there are some", () => {
@@ -524,8 +525,8 @@ describe("structured data", () => {
     productJsonLd(product(amount), "bg", commerce).offers as Record<string, unknown> | undefined;
 
   it("emits both policies for the shipped, confirmed config above the threshold", () => {
-    const shipped = productJsonLd(product("60.00"), "bg").offers as Record<string, unknown>;
-    expect(shipped.price).toBe("60.00");
+    const shipped = productJsonLd(product("85.00"), "bg").offers as Record<string, unknown>;
+    expect(shipped.price).toBe("85.00");
     expect(shipped.shippingDetails).toMatchObject({
       shippingRate: { "@type": "MonetaryAmount", value: "0.00", currency: "EUR" },
       deliveryTime: {

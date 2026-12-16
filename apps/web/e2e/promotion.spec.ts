@@ -195,9 +195,9 @@ test("the cart strikes the line through and says what it saves, on the reduced s
   await expect(summary).toContainText(
     new RegExp(`Спестявате\\s*${euros((regularCents - reduced) * 2)}\\s€`),
   );
-  // The free-delivery threshold — the configured 49,00 €, written out as the
+  // The free-delivery threshold — the configured 79,00 €, written out as the
   // paths are — is measured against what is charged.
-  const threshold = 4900;
+  const threshold = 7900;
   if (reduced * 2 < threshold) {
     await expect(summary).toContainText(
       new RegExp(`до тази сума остават ${euros(threshold - reduced * 2)}\\s€`),

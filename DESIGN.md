@@ -1684,7 +1684,7 @@ row: `flex min-h-9 items-center justify-center gap-x-6 py-1.5 text-xs`,
 - _Message_: `<p class="font-medium">`, the free-delivery sentence the product
   page also prints. The figure in it is wrapped in
   `<strong class="font-semibold text-gold-300">`: "Безплатна доставка за поръчки
-  над **49 €**".
+  от **79,00 €**".
 - _Contact_ (`md` and up): opening hours in `text-pine-200`, then the phone
   number as `<a href="tel:…" class="py-3.5 font-medium whitespace-nowrap
 underline-offset-4 hover:underline">` — the padding makes it a 44 px target

@@ -132,7 +132,7 @@ describe("deliverySection", () => {
     expect(markers(delivery.paragraphs)).toEqual([]);
     const text = delivery.paragraphs.join(" ");
     expect(text).toContain("Пратките изпращаме с Еконт, Спиди и BOX NOW.");
-    expect(text).toMatch(/безплатна за поръчки от 49,00\s€ нагоре\./);
+    expect(text).toMatch(/безплатна за поръчки от 79,00\s€ нагоре\./);
     expect(text).toContain("по тарифата на куриера и се плаща при получаване");
     expect(text).toContain(
       "Предаваме пратката на куриера до 1 работен ден след потвърждаването, а доставката отнема 1–2 работни дни.",

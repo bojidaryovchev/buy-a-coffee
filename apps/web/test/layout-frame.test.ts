@@ -754,7 +754,7 @@ describe("llms.txt", () => {
   it("states every shipped term", () => {
     const lines = deliveryTermLines(siteConfig.commerce);
     expect(lines).toHaveLength(6);
-    expect(lines[0]).toMatch(/^Доставката е безплатна за поръчки от 49,00\s€ нагоре\.$/);
+    expect(lines[0]).toMatch(/^Доставката е безплатна за поръчки от 79,00\s€ нагоре\.$/);
     expect(lines.slice(1)).toEqual([
       "За поръчки под тази сума доставката е по тарифата на куриера и се плаща при получаване.",
       "Предаваме пратката на куриера до 1 работен ден след потвърждаването, а доставката отнема 1–2 работни дни.",
